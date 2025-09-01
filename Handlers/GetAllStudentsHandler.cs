@@ -3,7 +3,7 @@ using StudentManagement.Cqrs.Api.Models;
 using StudentManagement.Cqrs.Api.Queries;
 using StudentManagement.Cqrs.Api.Repository;
 
-namespace StudentManagement.Cqrs.Api.Commands
+namespace StudentManagement.Cqrs.Api.Handlers
 {
     public class GetAllStudentsHandler : IRequestHandler<GetAllStudentsQuery, IEnumerable<Student>>
     {

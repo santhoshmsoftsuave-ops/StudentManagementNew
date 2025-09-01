@@ -16,11 +16,22 @@ namespace StudentManagement.Cqrs.Api.Repository
             _container = cosmosClient.GetContainer(databaseName, containerName);
         }
 
-        public Task<Student> AddAsync(Student student)
+        public async Task<Student> AddAsync(Student student)
         {
-            return _container.CreateItemAsync<Student>(student, new PartitionKey(student.Id))
-                .ContinueWith(task => task.Result.Resource);
+            try
+            {
+                var response = await _container.CreateItemAsync(student, new PartitionKey(student.Id));
+                return response.Resource;
+            }
+            catch (CosmosException ex)
+            {
+                Console.WriteLine($"Cosmos DB Error: {ex.StatusCode}");
+                Console.WriteLine($"Message: {ex.Message}");
+                Console.WriteLine($"ActivityId: {ex.ActivityId}");
+                throw; // rethrow so you see the details in debugger
+            }
         }
+
 
         public async Task DeleteAsync(string id)
         {
